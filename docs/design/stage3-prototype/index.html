@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morroway Stage3 - Main</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="nav">
+        <a class="btn" href="./index.html">메인</a><a class="btn" href="./question.html">질문</a><a class="btn" href="./result.html">결과</a><a class="btn" href="./plans.html">목록</a><a class="btn" href="./share.html">공유</a>
+      </div>
+      <button id="theme-toggle" class="btn">라이트/다크 전환</button>
+    </div>
+    <h1>주제 선택</h1>
+    <div class="grid">
+      <div class="card"><h3>여행</h3><p class="muted">질문 10개</p><button class="btn primary">시작</button></div>
+      <div class="card"><h3>월급 관리</h3><p class="muted">질문 11개</p><button class="btn primary">시작</button></div>
+      <div class="card"><h3>미래 목표</h3><p class="muted">질문 9개</p><button class="btn primary">시작</button></div>
+    </div>
+    <div class="states">
+      <div class="card"><span class="badge">로딩</span><p>카드 스켈레톤</p></div>
+      <div class="card"><span class="badge">오류</span><p class="err">초기 설정 로드 실패 + 재시도</p></div>
+      <div class="card"><span class="badge">완료</span><p class="ok">최근 플랜 바로가기</p></div>
+      <div class="card"><span class="badge">권한</span><p>공개 페이지(제한 없음)</p></div>
+    </div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

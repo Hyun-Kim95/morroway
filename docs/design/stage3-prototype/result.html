@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Result</title><link rel="stylesheet" href="./styles.css" /></head>
+<body><div class="wrap">
+  <div class="top"><div class="nav"><a class="btn" href="./index.html">메인</a><a class="btn" href="./question.html">질문</a><a class="btn" href="./result.html">결과</a><a class="btn" href="./plans.html">목록</a><a class="btn" href="./share.html">공유</a></div><button id="theme-toggle" class="btn">라이트/다크 전환</button></div>
+  <h1>결과 화면 <span class="badge">v1 플랜</span></h1>
+  <div class="grid">
+    <div class="card"><h3>Goal</h3><p>3개월 내 지출 통제 루틴 만들기</p></div>
+    <div class="card"><h3>7일 계획</h3><p>소비 카테고리 기록</p></div>
+    <div class="card"><h3>30일 계획</h3><p>고정지출 최적화</p></div>
+  </div>
+  <div class="card"><h3>Checklist</h3><label><input type="checkbox" /> 숙소 예약</label><br /><label><input type="checkbox" /> 일정 확정</label></div>
+  <div style="display:flex;gap:8px"><button class="btn primary">저장</button><button class="btn">공유 링크 생성</button></div>
+  <p class="muted">비자문성 고지: 본 결과는 금융/법률/의료 자문을 대체하지 않습니다.</p>
+  <div class="states">
+    <div class="card"><span class="badge">로딩</span><p>결과 생성 중(중복 클릭 방지)</p></div>
+    <div class="card"><span class="badge">빈 데이터</span><p class="warn">필수 답변 누락 + 질문으로 복귀</p></div>
+    <div class="card"><span class="badge">오류</span><p class="err">생성 실패 + 재시도</p></div>
+    <div class="card"><span class="badge">권한</span><p class="warn">owner 외 읽기 전용</p></div>
+  </div>
+</div><script src="./app.js"></script></body></html>

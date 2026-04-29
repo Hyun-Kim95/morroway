@@ -1,0 +1,698 @@
+openapi: 3.1.0
+info:
+  title: Morroway API
+  version: 1.0.0
+  description: Morroway MVP API contract v1
+servers:
+  - url: /api/v1
+tags:
+  - name: Plans
+  - name: Shares
+security:
+  - bearerAuth: []
+paths:
+  /plans:
+    post:
+      tags: [Plans]
+      summary: Create plan
+      operationId: createPlan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePlanRequest'
+      responses:
+        '201':
+          description: Plan created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreatePlanResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    get:
+      tags: [Plans]
+      summary: List my plans
+      operationId: listPlans
+      parameters:
+        - in: query
+          name: topic
+          required: false
+          schema:
+            $ref: '#/components/schemas/Topic'
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 15
+        - in: query
+          name: cursor
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Plan list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /plans/{planId}:
+    get:
+      tags: [Plans]
+      summary: Get plan detail
+      operationId: getPlan
+      parameters:
+        - $ref: '#/components/parameters/PlanId'
+      responses:
+        '200':
+          description: Plan detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PlanNotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    patch:
+      tags: [Plans]
+      summary: Update plan
+      operationId: updatePlan
+      parameters:
+        - $ref: '#/components/parameters/PlanId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePlanRequest'
+      responses:
+        '200':
+          description: Plan updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdatePlanResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PlanNotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /plans/{planId}/checklist/{checklistItemId}:
+    patch:
+      tags: [Plans]
+      summary: Toggle checklist item
+      operationId: toggleChecklistItem
+      parameters:
+        - $ref: '#/components/parameters/PlanId'
+        - $ref: '#/components/parameters/ChecklistItemId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ToggleChecklistRequest'
+      responses:
+        '200':
+          description: Checklist item updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToggleChecklistResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PlanNotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /plans/{planId}/share:
+    post:
+      tags: [Shares]
+      summary: Enable or refresh share
+      operationId: upsertShare
+      parameters:
+        - $ref: '#/components/parameters/PlanId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpsertShareRequest'
+      responses:
+        '200':
+          description: Share updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpsertShareResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PlanNotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [Shares]
+      summary: Disable share
+      operationId: disableShare
+      parameters:
+        - $ref: '#/components/parameters/PlanId'
+      responses:
+        '204':
+          description: Share disabled
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PlanNotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /share/{shareId}:
+    get:
+      tags: [Shares]
+      summary: Get shared plan (read-only)
+      operationId: getSharedPlan
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/ShareId'
+      responses:
+        '200':
+          description: Shared plan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShareViewResponse'
+        '404':
+          $ref: '#/components/responses/ShareNotFound'
+        '410':
+          $ref: '#/components/responses/ShareDisabled'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    PlanId:
+      in: path
+      name: planId
+      required: true
+      schema:
+        type: string
+    ShareId:
+      in: path
+      name: shareId
+      required: true
+      schema:
+        type: string
+    ChecklistItemId:
+      in: path
+      name: checklistItemId
+      required: true
+      schema:
+        type: string
+
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+    Forbidden:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+    PlanNotFound:
+      description: Plan not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+    ShareNotFound:
+      description: Share not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+    ShareDisabled:
+      description: Share disabled
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+    RateLimited:
+      description: Rate limited
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+    InternalError:
+      description: Internal error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiErrorResponse'
+
+  schemas:
+    Topic:
+      type: string
+      enum: [travel, salary, future]
+
+    PlanStatus:
+      type: string
+      enum: [draft, completed, archived]
+
+    ErrorCode:
+      type: string
+      enum:
+        - UNAUTHORIZED
+        - FORBIDDEN
+        - VALIDATION_FAILED
+        - PLAN_NOT_FOUND
+        - SHARE_NOT_FOUND
+        - SHARE_DISABLED
+        - RATE_LIMITED
+        - INTERNAL_ERROR
+
+    FieldError:
+      type: object
+      additionalProperties: false
+      properties:
+        field:
+          type: string
+        reason:
+          type: string
+      required: [field, reason]
+
+    ApiErrorObject:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          $ref: '#/components/schemas/ErrorCode'
+        message:
+          type: string
+        details:
+          type: object
+          additionalProperties: true
+          properties:
+            fieldErrors:
+              type: array
+              items:
+                $ref: '#/components/schemas/FieldError'
+        requestId:
+          type: string
+      required: [code, message, requestId]
+
+    ApiErrorResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        error:
+          $ref: '#/components/schemas/ApiErrorObject'
+      required: [error]
+
+    AnswerValue:
+      oneOf:
+        - type: string
+        - type: number
+        - type: boolean
+        - type: array
+          items:
+            type: string
+        - type: array
+          items:
+            type: number
+        - type: 'null'
+
+    AnswerItem:
+      type: object
+      additionalProperties: false
+      properties:
+        questionId:
+          type: string
+        value:
+          $ref: '#/components/schemas/AnswerValue'
+      required: [questionId, value]
+
+    ChecklistItem:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        done:
+          type: boolean
+        sortOrder:
+          type: integer
+      required: [id, label, done, sortOrder]
+
+    PlanResult:
+      type: object
+      additionalProperties: false
+      properties:
+        goal:
+          type: string
+        currentSituation:
+          type: string
+        priorityActions:
+          type: array
+          items:
+            type: string
+        mustDo:
+          type: array
+          items:
+            type: string
+        avoidList:
+          type: array
+          items:
+            type: string
+        plan7d:
+          type: array
+          items:
+            type: string
+        plan30d:
+          type: array
+          items:
+            type: string
+        checklist:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChecklistItem'
+        memo:
+          type: string
+        budgetSummary:
+          type: string
+      required: [goal, priorityActions, plan7d, plan30d, checklist]
+
+    Disclaimer:
+      type: object
+      additionalProperties: false
+      properties:
+        version:
+          type: string
+        text:
+          type: string
+      required: [version, text]
+
+    ShareInfo:
+      type: object
+      additionalProperties: false
+      properties:
+        enabled:
+          type: boolean
+        shareId:
+          type: string
+        shareUrl:
+          type: string
+          format: uri
+        expiresAt:
+          type: string
+          format: date-time
+      required: [enabled]
+
+    CreatePlanRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        topic:
+          $ref: '#/components/schemas/Topic'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        guestDraftId:
+          type: string
+          description: Optional guest draft id for automatic merge after login
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnswerItem'
+      required: [topic, title, answers]
+
+    CreatePlanResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        planId:
+          type: string
+        topic:
+          $ref: '#/components/schemas/Topic'
+        title:
+          type: string
+        questionSetVersion:
+          type: string
+        status:
+          $ref: '#/components/schemas/PlanStatus'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [planId, topic, title, questionSetVersion, status, createdAt, updatedAt]
+
+    PlanSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        planId:
+          type: string
+        topic:
+          $ref: '#/components/schemas/Topic'
+        title:
+          type: string
+        questionSetVersion:
+          type: string
+        status:
+          $ref: '#/components/schemas/PlanStatus'
+        updatedAt:
+          type: string
+          format: date-time
+      required: [planId, topic, title, questionSetVersion, status, updatedAt]
+
+    PlanListResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanSummary'
+        nextCursor:
+          oneOf:
+            - type: string
+            - type: 'null'
+      required: [items, nextCursor]
+
+    PlanDetail:
+      type: object
+      additionalProperties: false
+      properties:
+        planId:
+          type: string
+        topic:
+          $ref: '#/components/schemas/Topic'
+        title:
+          type: string
+        questionSetVersion:
+          type: string
+        isLegacyVersion:
+          type: boolean
+          description: True when plan version is older than current question set
+        status:
+          $ref: '#/components/schemas/PlanStatus'
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnswerItem'
+        result:
+          $ref: '#/components/schemas/PlanResult'
+        share:
+          $ref: '#/components/schemas/ShareInfo'
+        disclaimer:
+          $ref: '#/components/schemas/Disclaimer'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - planId
+        - topic
+        - title
+        - questionSetVersion
+        - isLegacyVersion
+        - status
+        - answers
+        - result
+        - share
+        - disclaimer
+        - createdAt
+        - updatedAt
+
+    UpdatePlanRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnswerItem'
+
+    UpdatePlanResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        planId:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+      required: [planId, updatedAt]
+
+    ToggleChecklistRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        done:
+          type: boolean
+      required: [done]
+
+    ToggleChecklistResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        done:
+          type: boolean
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, done, updatedAt]
+
+    UpsertShareRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        enabled:
+          type: boolean
+      required: [enabled]
+
+    UpsertShareResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        enabled:
+          type: boolean
+        shareId:
+          type: string
+        shareUrl:
+          type: string
+          format: uri
+        expiresAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [enabled, shareId, shareUrl, expiresAt, updatedAt]
+
+    ShareViewResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        shareId:
+          type: string
+        topic:
+          $ref: '#/components/schemas/Topic'
+        title:
+          type: string
+        questionSetVersion:
+          type: string
+        isLegacyVersion:
+          type: boolean
+          description: True when shared plan version is older than current question set
+        expiresAt:
+          type: string
+          format: date-time
+        result:
+          $ref: '#/components/schemas/PlanResult'
+        readOnly:
+          type: boolean
+          enum: [true]
+        disclaimer:
+          $ref: '#/components/schemas/Disclaimer'
+      required: [shareId, topic, title, questionSetVersion, isLegacyVersion, expiresAt, result, readOnly, disclaimer]

@@ -1,0 +1,9 @@
+﻿{
+    "slug":  "morroway",
+    "lockSlug":  false,
+    "vaultRoot":  "D:\\Obsidian\\projects",
+    "docsPaths":  [
+                      "docs"
+                  ],
+    "syncMode":  "safe"
+}

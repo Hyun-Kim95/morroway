@@ -1,0 +1,57 @@
+{
+  "errorExamples": {
+    "unauthorized": {
+      "error": {
+        "code": "UNAUTHORIZED",
+        "message": "인증이 필요합니다.",
+        "details": {},
+        "requestId": "req_demo_401"
+      }
+    },
+    "forbidden": {
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "권한이 없습니다.",
+        "details": {},
+        "requestId": "req_demo_403"
+      }
+    },
+    "shareDisabled": {
+      "error": {
+        "code": "SHARE_DISABLED",
+        "message": "비활성화된 공유 링크입니다.",
+        "details": {},
+        "requestId": "req_demo_410"
+      }
+    },
+    "validationFailed": {
+      "error": {
+        "code": "VALIDATION_FAILED",
+        "message": "요청 값이 올바르지 않습니다.",
+        "details": {
+          "fieldErrors": [
+            {
+              "field": "title",
+              "reason": "required"
+            }
+          ]
+        },
+        "requestId": "req_demo_400"
+      }
+    }
+  },
+  "successExamples": {
+    "planListEmpty": {
+      "items": [],
+      "nextCursor": null
+    },
+    "shareReadOnly": {
+      "shareId": "shr_demo",
+      "topic": "travel",
+      "title": "데모 공유 플랜",
+      "questionSetVersion": "travel.v1",
+      "isLegacyVersion": true,
+      "readOnly": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Question</title><link rel="stylesheet" href="./styles.css" /></head>
+<body><div class="wrap">
+  <div class="top"><div class="nav"><a class="btn" href="./index.html">메인</a><a class="btn" href="./question.html">질문</a><a class="btn" href="./result.html">결과</a><a class="btn" href="./plans.html">목록</a><a class="btn" href="./share.html">공유</a></div><button id="theme-toggle" class="btn">라이트/다크 전환</button></div>
+  <h1>질문 플로우</h1>
+  <div class="card"><p class="muted">3/10</p><p>여행의 핵심 목표는 무엇인가요?</p><input placeholder="답변 입력" /><div style="display:flex;gap:8px;margin-top:10px"><button class="btn">이전</button><button class="btn primary">다음</button></div></div>
+  <div class="states">
+    <div class="card"><span class="badge">기본</span><p>질문 + 진행률 + 이전/다음</p></div>
+    <div class="card"><span class="badge">로딩</span><p>질문셋 스켈레톤</p></div>
+    <div class="card"><span class="badge">빈 데이터</span><p class="warn">질문셋 없음 + 홈 이동</p></div>
+    <div class="card"><span class="badge">오류</span><p class="err">임시저장 실패 + 재시도</p></div>
+    <div class="card"><span class="badge">완료</span><p class="ok">결과 생성 버튼 활성</p></div>
+    <div class="card"><span class="badge">권한</span><p class="warn">비로그인 저장 시 로그인 유도</p></div>
+  </div>
+</div><script src="./app.js"></script></body></html>

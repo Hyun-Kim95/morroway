@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morroway Track A Mockup</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f5f7fb;
+        --panel: #ffffff;
+        --text: #1d2433;
+        --muted: #6b7280;
+        --line: #d7dce5;
+        --primary: #5468ff;
+        --ok: #1f9d60;
+        --warn: #c75b12;
+        --error: #b42318;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1117;
+          --panel: #151b23;
+          --text: #e6edf3;
+          --muted: #9aa4b2;
+          --line: #2d3642;
+          --primary: #7a8bff;
+          --ok: #38c983;
+          --warn: #f79009;
+          --error: #ff6b6b;
+        }
+      }
+      body { margin: 0; font-family: Inter, sans-serif; background: var(--bg); color: var(--text); }
+      header, section { max-width: 1080px; margin: 0 auto; padding: 16px; }
+      .row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+      .card, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+      .label { color: var(--muted); font-size: 12px; }
+      .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; }
+      .btn { border: 1px solid var(--line); background: transparent; color: var(--text); padding: 8px 12px; border-radius: 8px; }
+      .btn.primary { background: var(--primary); color: #fff; border-color: transparent; }
+      .states { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+      .ok { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border-bottom: 1px solid var(--line); padding: 10px; text-align: left; }
+      .pager { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Morroway A안 (정적 목업)</h1>
+      <p class="label">공통 입력 체크리스트 기준: 화면/상태/반응형/다크모드 반영</p>
+    </header>
+
+    <section class="panel">
+      <h2>1) 메인: 주제 선택</h2>
+      <div class="row">
+        <div class="card"><h3>여행</h3><p>질문 10개</p><button class="btn primary">시작</button></div>
+        <div class="card"><h3>월급 관리</h3><p>질문 11개</p><button class="btn primary">시작</button></div>
+        <div class="card"><h3>미래 목표</h3><p>질문 9개</p><button class="btn primary">시작</button></div>
+      </div>
+      <div class="states">
+        <div class="card"><span class="badge">로딩</span><p class="label">카드 스켈레톤</p></div>
+        <div class="card"><span class="badge">오류</span><p class="error">초기 설정 로드 실패 + 재시도</p></div>
+        <div class="card"><span class="badge">완료</span><p class="ok">최근 작성 플랜 바로가기</p></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2) 질문 플로우</h2>
+      <p><strong>Q3/10</strong> 여행의 핵심 목표는?</p>
+      <input style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text)" placeholder="답변 입력" />
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <button class="btn">이전</button><button class="btn primary">다음</button>
+      </div>
+      <div class="states">
+        <div class="card"><span class="badge">빈 데이터</span><p class="warn">질문셋 없음 + 홈 이동</p></div>
+        <div class="card"><span class="badge">오류</span><p class="error">임시저장 실패 토스트 + 재시도</p></div>
+        <div class="card"><span class="badge">권한</span><p class="warn">비로그인 저장 시 로그인 유도</p></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3) 결과</h2>
+      <p class="badge">v1 플랜</p>
+      <div class="row">
+        <div class="card"><h3>Goal</h3><p>3개월 내 지출 통제 루틴 만들기</p></div>
+        <div class="card"><h3>7일 계획</h3><p>소비 카테고리 기록 시작</p></div>
+        <div class="card"><h3>30일 계획</h3><p>고정지출 최적화</p></div>
+      </div>
+      <p class="label">비자문성 고지: 본 결과는 금융/법률/의료 자문을 대체하지 않습니다.</p>
+    </section>
+
+    <section class="panel">
+      <h2>4) 내 계획 목록 (웹 테이블형)</h2>
+      <div class="row">
+        <input class="btn" value="검색어" />
+        <select class="btn"><option>상태 전체</option></select>
+        <button class="btn primary">검색</button>
+        <button class="btn">초기화</button>
+      </div>
+      <table>
+        <thead><tr><th>제목</th><th>주제</th><th>수정일</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>4월 여행 계획</td><td>여행</td><td>2026-04-29</td><td><span class="ok">완료</span></td></tr>
+          <tr><td>월급 루틴</td><td>월급 관리</td><td>2026-04-28</td><td><span class="warn">진행중</span></td></tr>
+        </tbody>
+      </table>
+      <div class="pager"><button class="btn">&lt;</button><button class="btn primary">1</button><button class="btn">2</button><button class="btn">&gt;</button></div>
+    </section>
+
+    <section class="panel">
+      <h2>5) 공유 링크 보기</h2>
+      <p class="badge">읽기 전용</p>
+      <p>작성자가 공개한 결과만 조회 가능</p>
+      <div class="states">
+        <div class="card"><span class="badge">빈 데이터</span><p class="warn">비활성/만료 링크</p></div>
+        <div class="card"><span class="badge">오류</span><p class="error">손상 링크 또는 서버 오류</p></div>
+      </div>
+    </section>
+  </body>
+</html>
