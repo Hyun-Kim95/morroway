@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      JWT_SECRET: ci-jwt-secret
+      JWT_EXPIRES_IN: "3600"
+      DATABASE_PATH: ./data/morroway.ci.db
+      LOADTEST_SLO_P95_MS: "800"
+      LOADTEST_SLO_ERROR_RATE: "0.02"
+      LOADTEST_SLO_MIN_RPS: "8"
+      ALERT_WARN_AUTH_FAILURES: "20"
+      ALERT_CRITICAL_AUTH_FAILURES: "50"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Unit and integration tests
+        run: npm test
+
+      - name: Staging smoke flow
+        run: npm run test:smoke
+
+      - name: Load baseline gate
+        run: npm run test:load
+
+      - name: Alert drill gate
+        run: npm run test:alert-drill
