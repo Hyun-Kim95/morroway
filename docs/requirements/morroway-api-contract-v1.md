@@ -14,7 +14,8 @@ tags: [morroway, mvp, api-contract]
 - Content-Type: `application/json; charset=utf-8`
 - Timezone: UTC ISO 8601
 - 인증:
-  - 사용자 리소스: Bearer token 필수
+  - 사용자 리소스: JWT Bearer token 필수
+  - 로그인 API에서 발급된 `accessToken`만 허용
   - 공유 조회: 비인증 허용
 - 게스트 작성 정책:
   - 게스트는 클라이언트 로컬 상태로 질문 작성/결과 확인 가능
@@ -56,6 +57,7 @@ tags: [morroway, mvp, api-contract]
 
 - `UNAUTHORIZED` (401)
 - `FORBIDDEN` (403)
+- `TOKEN_EXPIRED` (401)
 - `VALIDATION_FAILED` (400)
 - `PLAN_NOT_FOUND` (404)
 - `SHARE_NOT_FOUND` (404)
@@ -64,6 +66,33 @@ tags: [morroway, mvp, api-contract]
 - `INTERNAL_ERROR` (500)
 
 ## 4. 엔드포인트
+
+### 4.0 로그인
+
+- `POST /auth/login`
+
+Request
+
+```json
+{
+  "userId": "demo-user",
+  "displayName": "Demo User"
+}
+```
+
+Response `200`
+
+```json
+{
+  "accessToken": "<JWT>",
+  "tokenType": "Bearer",
+  "expiresIn": 3600,
+  "user": {
+    "id": "demo-user",
+    "displayName": "Demo User"
+  }
+}
+```
 
 ### 4.1 플랜 생성
 

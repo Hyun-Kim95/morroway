@@ -1,0 +1,139 @@
+{
+  "version": "travel.v2",
+  "topic": "travel",
+  "flow": {
+    "startQuestionId": "q1_goal",
+    "maxQuestions": 10
+  },
+  "questions": [
+    {
+      "id": "q1_goal",
+      "type": "single",
+      "title": "이번 여행에서 가장 중요한 가치는 무엇인가요?",
+      "options": [
+        { "id": "rest", "label": "휴식/회복" },
+        { "id": "explore", "label": "관광/체험" },
+        { "id": "food", "label": "미식/쇼핑" },
+        { "id": "efficiency", "label": "저예산/효율" }
+      ]
+    },
+    {
+      "id": "q2_tripType",
+      "type": "single",
+      "title": "여행 범위는 어디인가요?",
+      "options": [
+        { "id": "domestic", "label": "국내" },
+        { "id": "near_abroad", "label": "해외(근거리)" },
+        { "id": "far_abroad", "label": "해외(장거리)" }
+      ]
+    },
+    {
+      "id": "q3_duration",
+      "type": "single",
+      "title": "일정 길이는 어느 정도인가요?",
+      "options": [
+        { "id": "2d1n", "label": "1박 2일" },
+        { "id": "3d2n", "label": "2박 3일" },
+        { "id": "4d3n", "label": "3박 4일" },
+        { "id": "5d_plus", "label": "5일 이상" }
+      ]
+    },
+    {
+      "id": "q4_budget",
+      "type": "single",
+      "title": "1인 예산 범위를 골라주세요.",
+      "options": [
+        { "id": "under_30", "label": "30만원 미만" },
+        { "id": "30_70", "label": "30~70만원" },
+        { "id": "70_150", "label": "70~150만원" },
+        { "id": "150_plus", "label": "150만원 이상" }
+      ]
+    },
+    {
+      "id": "q5_departure",
+      "type": "single",
+      "title": "언제 출발 예정인가요?",
+      "options": [
+        { "id": "within_2w", "label": "2주 이내" },
+        { "id": "within_1m", "label": "1개월 이내" },
+        { "id": "within_3m", "label": "3개월 이내" },
+        { "id": "flexible", "label": "유동적" }
+      ]
+    },
+    {
+      "id": "q6_companion",
+      "type": "single",
+      "title": "동행 형태는 어떤가요?",
+      "options": [
+        { "id": "solo", "label": "혼자" },
+        { "id": "couple", "label": "커플" },
+        { "id": "friends", "label": "친구" },
+        { "id": "family_kids", "label": "가족(아이 포함)" },
+        { "id": "family_parents", "label": "가족(부모님 포함)" }
+      ]
+    },
+    {
+      "id": "q7_goalBranch",
+      "type": "single_dynamic",
+      "title": "여행 스타일을 더 구체화해볼게요.",
+      "dynamicBy": "q1_goal",
+      "dynamicOptions": {
+        "rest": [
+          { "id": "rest_stay", "label": "숙소 퀄리티 우선" },
+          { "id": "rest_slow", "label": "느긋한 일정 우선" },
+          { "id": "rest_nature", "label": "자연/조용함 우선" }
+        ],
+        "explore": [
+          { "id": "explore_city", "label": "도시 탐방 위주" },
+          { "id": "explore_nature", "label": "자연/야외 위주" },
+          { "id": "explore_activity", "label": "체험/액티비티 위주" }
+        ],
+        "food": [
+          { "id": "food_restaurant", "label": "맛집 중심" },
+          { "id": "food_cafe", "label": "카페/디저트 중심" },
+          { "id": "food_shopping", "label": "쇼핑 결합형" }
+        ],
+        "efficiency": [
+          { "id": "eff_transport", "label": "교통비 절감 우선" },
+          { "id": "eff_stay", "label": "숙박비 절감 우선" },
+          { "id": "eff_total", "label": "전체 균형 절감" }
+        ]
+      }
+    },
+    {
+      "id": "q8_constraints",
+      "type": "multi",
+      "title": "이번 여행에서 반드시 피하고 싶은 조건은?",
+      "options": [
+        { "id": "avoid_crowd", "label": "사람 많은 곳" },
+        { "id": "avoid_long_walk", "label": "긴 도보 이동" },
+        { "id": "avoid_early", "label": "아주 이른 일정" },
+        { "id": "avoid_long_transit", "label": "긴 환승/이동" },
+        { "id": "avoid_weather_risk", "label": "날씨 리스크 큰 활동" }
+      ],
+      "minSelect": 1,
+      "maxSelect": 3
+    },
+    {
+      "id": "q9_blocker",
+      "type": "single",
+      "title": "계획 실행을 막는 가장 큰 요인은?",
+      "options": [
+        { "id": "block_budget", "label": "예산 초과 우려" },
+        { "id": "block_time", "label": "준비 시간 부족" },
+        { "id": "block_info", "label": "정보 부족" },
+        { "id": "block_coord", "label": "동행과 조율 어려움" }
+      ]
+    },
+    {
+      "id": "q10_commitment",
+      "type": "single",
+      "title": "이번 주에 실제로 투자 가능한 시간은?",
+      "options": [
+        { "id": "commit_15m", "label": "15분" },
+        { "id": "commit_1h", "label": "1시간" },
+        { "id": "commit_halfday", "label": "반나절" }
+      ]
+    }
+  ]
+}

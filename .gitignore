@@ -51,3 +51,6 @@ temp/
 
 # QA evidence artifacts
 qa-evidence/
+
+# Local DB runtime artifacts
+data/

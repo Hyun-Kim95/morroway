@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morroway - Question</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="question">
+  <div class="wrap">
+    <div class="top">
+      <div class="nav">
+        <a class="btn" href="/index.html">메인</a>
+        <a class="btn" href="/question.html">질문</a>
+        <a class="btn" href="/result.html">결과</a>
+        <a class="btn" href="/plans.html">목록</a>
+        <a class="btn" href="/share.html">공유</a>
+      </div>
+      <div class="row">
+        <span id="auth-state" class="badge"></span>
+        <button id="login-btn" class="btn">로그인</button>
+        <button id="logout-btn" class="btn hidden">로그아웃</button>
+        <button id="theme-toggle" class="btn">라이트/다크 전환</button>
+      </div>
+    </div>
+
+    <h1>질문 플로우</h1>
+    <div id="question-empty" class="card hidden">
+      <span class="badge">빈 데이터</span>
+      <p class="warn">선택된 주제가 없습니다. 메인으로 돌아가 다시 시작하세요.</p>
+      <a class="btn" href="/index.html">메인으로</a>
+    </div>
+    <div class="card">
+      <p id="progress" class="muted">1/10</p>
+      <p id="question-text"></p>
+      <div id="question-options" class="grid"></div>
+      <div class="row" style="margin-top: 10px;">
+        <button id="prev-btn" class="btn">이전</button>
+        <button id="next-btn" class="btn primary">다음</button>
+        <button id="save-btn" class="btn">저장</button>
+        <button id="go-result-btn" class="btn right">결과 보기</button>
+      </div>
+      <p id="question-toast" class="muted hidden"></p>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

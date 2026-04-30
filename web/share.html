@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morroway - Share</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="share">
+  <div class="wrap">
+    <div class="top">
+      <div class="nav">
+        <a class="btn" href="/index.html">메인</a>
+        <a class="btn" href="/question.html">질문</a>
+        <a class="btn" href="/result.html">결과</a>
+        <a class="btn" href="/plans.html">목록</a>
+        <a class="btn" href="/share.html">공유</a>
+      </div>
+      <div class="row">
+        <span id="auth-state" class="badge"></span>
+        <button id="login-btn" class="btn">로그인</button>
+        <button id="logout-btn" class="btn hidden">로그아웃</button>
+        <button id="theme-toggle" class="btn">라이트/다크 전환</button>
+      </div>
+    </div>
+    <h1>공유 링크 보기 <span id="share-version" class="badge">-</span></h1>
+    <p id="share-status" class="muted"></p>
+    <div class="card">
+      <h3>Goal</h3>
+      <p id="share-goal"></p>
+      <p class="muted">읽기 전용 결과 렌더</p>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

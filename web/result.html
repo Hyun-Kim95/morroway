@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morroway - Result</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="result">
+  <div class="wrap">
+    <div class="top">
+      <div class="nav">
+        <a class="btn" href="/index.html">메인</a>
+        <a class="btn" href="/question.html">질문</a>
+        <a class="btn" href="/result.html">결과</a>
+        <a class="btn" href="/plans.html">목록</a>
+        <a class="btn" href="/share.html">공유</a>
+      </div>
+      <div class="row">
+        <span id="auth-state" class="badge"></span>
+        <button id="login-btn" class="btn">로그인</button>
+        <button id="logout-btn" class="btn hidden">로그아웃</button>
+        <button id="theme-toggle" class="btn">라이트/다크 전환</button>
+      </div>
+    </div>
+
+    <h1 id="result-title">결과 화면</h1>
+    <p id="result-status" class="muted"></p>
+    <div class="card">
+      <h3>요약</h3>
+      <p id="result-summary"></p>
+      <h3>근거</h3>
+      <ul id="result-why"></ul>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Goal</h3><p id="result-goal"></p></div>
+      <div class="card"><h3>7일 계획</h3><p id="result-7d"></p></div>
+      <div class="card"><h3>30일 계획</h3><p id="result-30d"></p></div>
+    </div>
+    <div class="card"><h3>예산 배분</h3><p id="result-budget"></p></div>
+    <div class="card"><h3>Checklist</h3><div id="result-checklist"></div></div>
+    <div class="card"><h3>오늘 할 일</h3><p id="result-first-action"></p></div>
+    <div class="row">
+      <button id="load-latest-btn" class="btn primary">최신 결과 불러오기</button>
+      <button id="make-share-btn" class="btn">공유 링크 생성</button>
+    </div>
+    <p id="share-state" class="muted"></p>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morroway - Main</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="main">
+  <div class="wrap">
+    <div class="top">
+      <div class="nav">
+        <a class="btn" href="/index.html">메인</a>
+        <a class="btn" href="/question.html">질문</a>
+        <a class="btn" href="/result.html">결과</a>
+        <a class="btn" href="/plans.html">목록</a>
+        <a class="btn" href="/share.html">공유</a>
+      </div>
+      <div class="row">
+        <span id="auth-state" class="badge"></span>
+        <button id="login-btn" class="btn">로그인</button>
+        <button id="logout-btn" class="btn hidden">로그아웃</button>
+        <button id="theme-toggle" class="btn">라이트/다크 전환</button>
+      </div>
+    </div>
+    <h1>주제 선택</h1>
+    <div id="topic-grid" class="grid"></div>
+    <div id="main-error" class="card hidden">
+      <span class="badge">오류</span>
+      <p class="err">초기 설정 로드 실패</p>
+      <button id="retry-topics" class="btn">재시도</button>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
