@@ -11,9 +11,26 @@ Morroway는 여행/월급 관리/미래 목표 같은 주제에서 사용자가 
 
 ## 현재 상태
 
-- 단계: PRD 확정 -> 디자인 A/B -> 단계 3 병렬 산출 -> 단계 4 검증 문서화
-- 구현 형태: 문서 중심 + 정적 프로토타입
-- 비고: 실서버/API 연동 기반 E2E 검증은 후속 단계에서 진행
+- 단계: PRD 확정 -> 디자인 A/B -> 단계 3/4 완료 -> 단계 5/6/7 완료 -> 여행 v2 반영 -> Stage 8 완료 -> Stage 9(알림·운영 대응) 완료
+- 구현 형태: Node.js 런타임(Express API + 웹 클라이언트 + SQLite + JWT + 분기형 질문/결과 생성 + 관측성/부하/알림 드릴 게이트)
+- 비고: CI에서 테스트/스모크/부하/알림 드릴을 자동 검증
+
+## 실행 방법
+
+1. 의존성 설치
+   - `npm install`
+2. 서버 실행
+   - `npm start`
+3. 브라우저 접속
+   - `http://localhost:4173`
+4. 테스트 실행
+   - `npm test`
+5. 스모크 실행
+   - `npm run test:smoke`
+6. 부하 기준선 실행
+   - `npm run test:load`
+7. 알림 드릴 실행
+   - `npm run test:alert-drill`
 
 ## 핵심 문서
 
@@ -23,7 +40,20 @@ Morroway는 여행/월급 관리/미래 목표 같은 주제에서 사용자가 
 - 디자인 비교(A/B): `docs/design/morroway-stage2-ab-comparison.md`
 - Stitch 기준안 기록: `docs/design/morroway-track-b-stitch.md`
 
-## 프로토타입
+## 런타임 앱
+
+- API 서버: `src/server.js`
+- DB 초기화: `src/db.js`
+- 인증: `src/auth.js`
+- 질문셋: `src/question-sets/travel.v2.json`
+- 생성기: `src/planner/travelPlanGenerator.js`
+- 리포지토리 계층: `src/repository.js`
+- 마이그레이션: `db/migrations/001_init.sql`
+- 웹 앱: `web/`
+  - `index.html`, `question.html`, `result.html`, `plans.html`, `share.html`
+  - `app.js`, `styles.css`
+
+## 프로토타입(참고)
 
 단계 3 산출 프로토타입:
 
@@ -36,6 +66,13 @@ Morroway는 여행/월급 관리/미래 목표 같은 주제에서 사용자가 
 ## QA/검증 문서
 
 - 단계 4 검증 리포트: `docs/qa/stage4-verify-change-report.md`
+- 단계 5 구현/통합 리포트: `docs/qa/stage5-runtime-implementation-report.md`
+- 단계 6 영속화/인증/스모크 리포트: `docs/qa/stage6-production-readiness-report.md`
+- 단계 7 릴리즈 하드닝 리포트: `docs/qa/stage7-release-hardening-report.md`
+- 단계 7 리스크 리뷰: `docs/qa/stage7-risk-review.md`
+- 여행 분기형 반영 리포트: `docs/qa/travel-v2-branch-flow-report.md`
+- Stage 8 성능·관측성 리포트: `docs/qa/stage8-observability-performance-report.md`
+- Stage 9 알림·운영 대응 리포트: `docs/qa/stage9-alerting-operations-report.md`
 - 다축 검증 체크리스트: `docs/qa/stage4b-multi-axis-checklist.md`
 - API 재검증 템플릿: `docs/qa/api-reverification-log-template.md`
 - API 재검증 샘플: `docs/qa/api-reverification-log-sample.md`
@@ -52,6 +89,6 @@ morroway/
 
 ## 다음 권장 작업
 
-1. 실서버/API 연동 환경에서 재검증 실행
-2. AC-05/AC-06/AC-08 런타임 근거 확보
-3. 필요 시 단계 4B(다축 검증) -> 단계 5 테스트 문서/실행으로 전환
+1. 동시성/부하 테스트(예: k6) 도입 및 기준치 수립
+2. 운영 관측성(로그/메트릭/에러 트래킹) 연동
+3. 배포 파이프라인에 운영 Runbook 체크를 강제 단계로 연결
