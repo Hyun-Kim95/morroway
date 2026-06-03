@@ -1,0 +1,125 @@
+{
+  "version": "salary.v1",
+  "topic": "salary",
+  "flow": { "startQuestionId": "sq1_income_band", "maxQuestions": 11 },
+  "questions": [
+    {
+      "id": "sq1_income_band",
+      "type": "single",
+      "allowOther": true,
+      "title": "세후 월 소득(대략)은 어느 구간인가요?",
+      "options": [
+        { "id": "under_200", "label": "200만원 미만" },
+        { "id": "200_300", "label": "200~300만원" },
+        { "id": "300_400", "label": "300~400만원" },
+        { "id": "400_plus", "label": "400만원 이상" },
+        { "id": "other", "label": "기타 (직접 입력)" }
+      ]
+    },
+    {
+      "id": "sq2_income_type",
+      "type": "single",
+      "title": "주된 소득 형태는?",
+      "options": [
+        { "id": "employee", "label": "직장 급여" },
+        { "id": "freelance", "label": "프리랜스·사업" },
+        { "id": "mixed", "label": "복합" }
+      ]
+    },
+    {
+      "id": "sq3_savings_goal",
+      "type": "single",
+      "title": "이번 달 저축·투자 목표 비중은?",
+      "options": [
+        { "id": "low", "label": "10% 이하" },
+        { "id": "mid", "label": "20~35%" },
+        { "id": "high", "label": "40% 이상" }
+      ]
+    },
+    {
+      "id": "sq4_fixed_burden",
+      "type": "single",
+      "title": "고정비(월세·보험·구독 등) 부담은?",
+      "options": [
+        { "id": "light", "label": "가벼움" },
+        { "id": "medium", "label": "보통" },
+        { "id": "heavy", "label": "무거움" }
+      ]
+    },
+    {
+      "id": "sq5_debt",
+      "type": "single",
+      "title": "상환 중인 대출·카드 부채는?",
+      "options": [
+        { "id": "none", "label": "없음" },
+        { "id": "small", "label": "소액" },
+        { "id": "significant", "label": "상환 계획 필요" }
+      ]
+    },
+    {
+      "id": "sq6_goals",
+      "type": "multi",
+      "minSelect": 1,
+      "maxSelect": 4,
+      "allowOther": true,
+      "title": "우선 재무목표를 고르세요 (최대 4)",
+      "options": [
+        { "id": "independence", "label": "독립·자취 자금" },
+        { "id": "debt_payoff", "label": "부채 상환" },
+        { "id": "emergency", "label": "비상 예비" },
+        { "id": "retirement", "label": "노후·연금" },
+        { "id": "other", "label": "기타" }
+      ]
+    },
+    {
+      "id": "sq7_emergency",
+      "type": "single",
+      "title": "비상금 목표 규모는?",
+      "options": [
+        { "id": "3m", "label": "생활비 3개월" },
+        { "id": "6m", "label": "6개월" },
+        { "id": "12m", "label": "12개월" }
+      ]
+    },
+    {
+      "id": "sq8_housing",
+      "type": "single",
+      "title": "주거 형태는?",
+      "options": [
+        { "id": "family", "label": "가족과 거주" },
+        { "id": "rent", "label": "월세·전세" },
+        { "id": "own", "label": "자가" }
+      ]
+    },
+    {
+      "id": "sq9_lifestyle",
+      "type": "single",
+      "title": "생활비 스타일은?",
+      "options": [
+        { "id": "frugal", "label": "절약" },
+        { "id": "balanced", "label": "균형" },
+        { "id": "flexible", "label": "여유·소비" }
+      ]
+    },
+    {
+      "id": "sq10_review",
+      "type": "single",
+      "title": "재무 점검 주기는?",
+      "options": [
+        { "id": "weekly", "label": "매주" },
+        { "id": "monthly", "label": "매월" },
+        { "id": "quarterly", "label": "분기" }
+      ]
+    },
+    {
+      "id": "sq11_commitment",
+      "type": "single",
+      "title": "이번 주 실행 시간은?",
+      "options": [
+        { "id": "30m", "label": "30분" },
+        { "id": "1h", "label": "1시간" },
+        { "id": "2h", "label": "2시간 이상" }
+      ]
+    }
+  ]
+}

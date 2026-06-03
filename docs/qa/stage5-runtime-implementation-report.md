@@ -49,7 +49,15 @@ tags: [morroway, stage5, runtime, e2e]
 - 웹/다크모드 정책 반영: **충족**
 - 회귀 검토(자동화 테스트): **기본 충족**
 
-## 6) 단계 판정
+## 6) Stitch 시각 정합 v1 (2026-06-03)
+
+- `web/styles.css`: Morroway Core DS v1 토큰(`#354ae3` primary, Manrope/Inter)
+- 개발용 5링크 네비 제거 → `web/partials/shell.html` 앱 셸
+- 주제 카드·테이블·페이지네이션 Stitch 톤 정렬
+- 문서: `morroway-stitch-alignment-matrix-v1.md`, `morroway-stitch-ui-verification-v1.md`
+
+## 7) 단계 판정
 
 - **단계 5(런타임 구현 + 기본 E2E): 완료**
+- **Stitch UI 정합 v1: 완료** (API 변경 없음)
 - **출시 준비: 보류** (실환경 인프라/보안/성능 검증 추가 필요)

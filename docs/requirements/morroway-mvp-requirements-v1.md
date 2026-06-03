@@ -39,7 +39,7 @@ tags: [morroway, mvp, requirements]
 
 - AI 자동 생성/요약/추천
 - 결제/구독
-- PDF/이미지 다운로드
+- 네이티브 앱 스토어 배포·고급 이미지 편집 (계획서 HTML·브라우저 인쇄/PDF·서버 PDF는 travel/salary/future 지원)
 - 네이티브 앱/PWA 고도화
 - 외부 금융기관 연동, 캘린더 연동, 푸시 알림
 

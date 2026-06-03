@@ -1,0 +1,103 @@
+{
+  "version": "future-goal.v1",
+  "topic": "future-goal",
+  "flow": { "startQuestionId": "fq1_life_stage", "maxQuestions": 9 },
+  "questions": [
+    {
+      "id": "fq1_life_stage",
+      "type": "single",
+      "title": "현재 인생 단계는?",
+      "options": [
+        { "id": "early20", "label": "20대 초반" },
+        { "id": "late20", "label": "20대 후반" },
+        { "id": "30s", "label": "30대" },
+        { "id": "40plus", "label": "40대 이상" }
+      ]
+    },
+    {
+      "id": "fq2_aspiration",
+      "type": "single",
+      "allowOther": true,
+      "title": "10년 후 가장 이루고 싶은 것은?",
+      "options": [
+        { "id": "business", "label": "사업·창업" },
+        { "id": "career", "label": "커리어 전문성" },
+        { "id": "stability", "label": "안정·가족" },
+        { "id": "freedom", "label": "시간·자유" },
+        { "id": "other", "label": "기타" }
+      ]
+    },
+    {
+      "id": "fq3_risk",
+      "type": "single",
+      "title": "재무·진로 리스크 성향은?",
+      "options": [
+        { "id": "conservative", "label": "안정 우선" },
+        { "id": "balanced", "label": "균형" },
+        { "id": "aggressive", "label": "도전·고위험 수용" }
+      ]
+    },
+    {
+      "id": "fq4_horizon",
+      "type": "single",
+      "title": "계획을 세우는 시간 단위는?",
+      "options": [
+        { "id": "5y", "label": "5년" },
+        { "id": "10y", "label": "10년" },
+        { "id": "life", "label": "평생 로드맵" }
+      ]
+    },
+    {
+      "id": "fq5_path",
+      "type": "single",
+      "allowOther": true,
+      "title": "가장 가까운 수입·일 경로는?",
+      "options": [
+        { "id": "cafe", "label": "카페·소상공" },
+        { "id": "employee", "label": "직장인" },
+        { "id": "hybrid", "label": "부업+본업" },
+        { "id": "other", "label": "기타" }
+      ]
+    },
+    {
+      "id": "fq6_health",
+      "type": "single",
+      "title": "건강·에너지 관리 우선순위는?",
+      "options": [
+        { "id": "high", "label": "최우선" },
+        { "id": "medium", "label": "균형" },
+        { "id": "later", "label": "나중에" }
+      ]
+    },
+    {
+      "id": "fq7_family",
+      "type": "single",
+      "title": "가족·관계 계획은?",
+      "options": [
+        { "id": "solo", "label": "개인 중심" },
+        { "id": "partner", "label": "파트너·결혼 고려" },
+        { "id": "family", "label": "자녀·부모 부양 포함" }
+      ]
+    },
+    {
+      "id": "fq8_milestone",
+      "type": "single",
+      "title": "다음 재무 마일스톤은?",
+      "options": [
+        { "id": "first_save", "label": "첫 1천만 모으기" },
+        { "id": "asset", "label": "자산 5천만+" },
+        { "id": "income", "label": "소득 구조 바꾸기" }
+      ]
+    },
+    {
+      "id": "fq9_commitment",
+      "type": "single",
+      "title": "이번 주 계획 작성·점검 시간은?",
+      "options": [
+        { "id": "30m", "label": "30분" },
+        { "id": "1h", "label": "1시간" },
+        { "id": "2h", "label": "2시간+" }
+      ]
+    }
+  ]
+}

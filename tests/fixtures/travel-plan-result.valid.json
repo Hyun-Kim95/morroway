@@ -1,0 +1,27 @@
+{
+  "summary": "국내 2박 3일 / 핵심목표: 휴식/회복 / 전략: 숙소 퀄리티 우선",
+  "whyThisPlan": [
+    "출발이 1개월 이내이고 예산이 30~70만원이므로 초기 예약과 비용 통제를 우선합니다.",
+    "여행 목표 '휴식/회복'에 맞춰 '숙소 퀄리티 우선' 중심으로 일정을 설계합니다."
+  ],
+  "plan7d": [
+    "후보 숙소 2곳을 비교합니다.",
+    "교통과 숙소 예약 1건을 확정합니다.",
+    "대체 일정 1개를 준비합니다."
+  ],
+  "plan30d": [
+    "일자별 일정표를 확정합니다.",
+    "지출을 예산 배분표와 비교합니다.",
+    "체크리스트 템플릿을 정리합니다."
+  ],
+  "checklist": [
+    { "id": "chk_1", "label": "숙소 예약", "done": false, "sortOrder": 1 },
+    { "id": "chk_2", "label": "이동 동선 확정", "done": false, "sortOrder": 2 },
+    { "id": "chk_3", "label": "일정 공유", "done": false, "sortOrder": 3 }
+  ],
+  "budgetSplit": { "transport": 20, "lodging": 45, "food": 20, "activity": 15 },
+  "firstActionToday": "오늘 1시간: 숙소 비교표 작성 후 1건 예약하세요.",
+  "confidence": 82,
+  "followupNeeded": false,
+  "followups": []
+}

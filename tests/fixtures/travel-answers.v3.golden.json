@@ -1,0 +1,34 @@
+[
+  {
+    "name": "v3_with_q2b",
+    "answers": {
+      "q1_goal": "rest",
+      "q2_tripType": "domestic",
+      "q2b_destination_optional": "제주 서귀포",
+      "q3_duration": "3d2n",
+      "q4_budget": "30_70",
+      "q5_departure": "within_1m",
+      "q6_companion": "couple",
+      "q7_goalBranch": "rest_stay",
+      "q8_constraints": ["avoid_crowd"],
+      "q9_blocker": "block_info",
+      "q10_commitment": "commit_1h"
+    }
+  },
+  {
+    "name": "v3_other_budget",
+    "answers": {
+      "q1_goal": "explore",
+      "q2_tripType": "near_abroad",
+      "q3_duration": "4d3n",
+      "q4_budget": "other",
+      "q4_budget_text": "약 80~100만원",
+      "q5_departure": "within_3m",
+      "q6_companion": "friends",
+      "q7_goalBranch": "explore_city",
+      "q8_constraints": ["avoid_long_transit"],
+      "q9_blocker": "block_coord",
+      "q10_commitment": "commit_halfday"
+    }
+  }
+]

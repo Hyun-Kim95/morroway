@@ -1,0 +1,47 @@
+[
+  {
+    "name": "efficiency_domestic",
+    "answers": {
+      "q1_goal": "efficiency",
+      "q2_tripType": "domestic",
+      "q3_duration": "3d2n",
+      "q4_budget": "under_30",
+      "q5_departure": "within_2w",
+      "q6_companion": "friends",
+      "q7_goalBranch": "eff_total",
+      "q8_constraints": ["avoid_crowd"],
+      "q9_blocker": "block_budget",
+      "q10_commitment": "commit_1h"
+    }
+  },
+  {
+    "name": "rest_couple",
+    "answers": {
+      "q1_goal": "rest",
+      "q2_tripType": "domestic",
+      "q3_duration": "3d2n",
+      "q4_budget": "30_70",
+      "q5_departure": "within_1m",
+      "q6_companion": "couple",
+      "q7_goalBranch": "rest_stay",
+      "q8_constraints": ["avoid_early"],
+      "q9_blocker": "block_time",
+      "q10_commitment": "commit_1h"
+    }
+  },
+  {
+    "name": "explore_abroad",
+    "answers": {
+      "q1_goal": "explore",
+      "q2_tripType": "far_abroad",
+      "q3_duration": "5d_plus",
+      "q4_budget": "150_plus",
+      "q5_departure": "within_3m",
+      "q6_companion": "solo",
+      "q7_goalBranch": "explore_city",
+      "q8_constraints": ["avoid_long_transit"],
+      "q9_blocker": "block_info",
+      "q10_commitment": "commit_halfday"
+    }
+  }
+]

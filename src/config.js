@@ -37,11 +37,25 @@ function loadConfig() {
     path.join(__dirname, "..", "data", "morroway.db"),
   );
   const port = readPositiveInt("PORT", 4173);
+  const plannerMode = readOptionalEnv("PLANNER_MODE", "rule");
+  if (!["rule", "llm", "hybrid"].includes(plannerMode)) {
+    throw new Error("[config] PLANNER_MODE must be rule, llm, or hybrid");
+  }
 
   return {
     nodeEnv,
     isProduction,
     port,
+    ai: {
+      plannerMode,
+      provider: readOptionalEnv("LLM_PROVIDER", "ollama"),
+      baseUrl: readOptionalEnv("LLM_BASE_URL", "http://127.0.0.1:11434/v1"),
+      model: readOptionalEnv("LLM_MODEL", "llama3.2"),
+      apiKey: readOptionalEnv("LLM_API_KEY", ""),
+      timeoutMs: readPositiveInt("LLM_TIMEOUT_MS", 15000),
+      maxRetries: readPositiveInt("LLM_MAX_RETRIES", 1),
+      previewRateLimitPerMinute: readPositiveInt("PREVIEW_RATE_LIMIT_PER_MINUTE", 10),
+    },
     auth: {
       jwtSecret,
       jwtExpiresInSeconds,

@@ -297,3 +297,68 @@ Response `200`
 }
 ```
 
+## 5. AI Planner Phase 1 (travel)
+
+### 5.1 계획 미리보기
+
+- `POST /plans/preview` (public, rate limited)
+- Request: `{ "topic": "travel", "answers": { ... }, "plannerMode": "rule|llm|hybrid" }` (`plannerMode` optional)
+- Response `200`: `{ "topic", "questionSetVersion", "result", "disclaimer" }`
+- Errors: `VALIDATION_FAILED` (400), `RATE_LIMITED` (429), `INTERNAL_ERROR` (500)
+
+### 5.2 플랜 생성 확장
+
+- `POST /plans` request에 optional `plannerMode` 필드 추가
+- travel topic `result`에 `generation` 메타 포함 가능
+
+### 5.3 플랜 재생성
+
+- `POST /plans/{planId}/regenerate` (auth required, owner only)
+- Request: `{ "plannerMode": "rule|llm|hybrid", "preserveChecklistDone": true }`
+- Response `200`: `GET /plans/{planId}`와 동일 body
+
+### 5.4 result.generation 필드
+
+```json
+{
+  "generation": {
+    "mode": "rule|llm|hybrid",
+    "provider": "rule|ollama|mock",
+    "model": "string",
+    "fallbackUsed": false,
+    "latencyMs": 842,
+    "requestId": "req_01J..."
+  }
+}
+```
+
+### 5.5 travel.v3 result 확장
+
+- 신규 플로우 `questionSetVersion`: `travel.v3`
+- `result` 추가 필수: `locationHints`(2~4), `budgetGuide`(items 4), `prepTimeline`(3~6), `blockerFocus`
+- v2 저장 플랜: 기존 필드만 유지; 클라이언트는 `locationHints` 유무로 v3 섹션 표시
+- 질문: `allowOther` 선택 시 `{questionId}_text` 1~200자; `q2b_destination_optional`은 비어 있어도 통과
+- 상세: `docs/requirements/travel-v3-question-flow.md`, `morroway-travel-v3-spec.md`
+
+### 5.6 Plan document (travel · salary · future-goal)
+
+- `GET /question-sets/{topic}` — `travel` | `salary` | `future-goal`
+- `POST /plans/preview` — 3주제; 응답 `suggestedUserDecisions` (주제별 초안)
+- `POST /plans/preview/document` — `{ topic, answers, result, userDecisions }` → `{ html, document }` (3주제)
+- `POST /plans/preview/document-stub` — 빈 양식 HTML (레거시; E2E는 preview+seed 사용)
+- `PATCH /plans/{planId}/decisions` — topic별 `userDecisions` 검증
+- `GET /plans/{planId}/document?format=html|json`
+- `GET /plans/{planId}/document.pdf` — 3주제, owner (pdfkit; 미설치 시 HTML fallback)
+- `POST /plans/{planId}/document/polish` — travel only, LLM/hybrid
+- `POST /plans/{planId}/regenerate` — 3주제 rule 재생성
+
+스펙: `docs/requirements/plan-document-template-spec.md`
+
+### 5.7 환경 변수
+
+- `PLANNER_MODE` (default: `rule`)
+- `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_TIMEOUT_MS`, `LLM_MAX_RETRIES`
+- `PREVIEW_RATE_LIMIT_PER_MINUTE` (default: 10)
+
+상세: `docs/requirements/morroway-ai-planner-phase1-spec.md`
+

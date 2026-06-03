@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ff8b9a",
+                    "inverse-on-surface": "#9f9c9d",
+                    "on-tertiary-container": "#455068",
+                    "outline-variant": "#b4b1b4",
+                    "inverse-surface": "#0e0e0f",
+                    "on-tertiary-fixed": "#333d55",
+                    "secondary-dim": "#53525b",
+                    "primary-container": "#dfe0ff",
+                    "tertiary": "#545f78",
+                    "on-secondary-container": "#51515a",
+                    "on-secondary-fixed": "#3f3e47",
+                    "surface": "#fcf8f9",
+                    "secondary": "#5f5e68",
+                    "surface-tint": "#354ae3",
+                    "on-secondary-fixed-variant": "#5b5a64",
+                    "secondary-fixed-dim": "#d5d3de",
+                    "inverse-primary": "#7686ff",
+                    "primary": "#354ae3",
+                    "error": "#9e3f4e",
+                    "on-error": "#fff7f7",
+                    "primary-fixed": "#dfe0ff",
+                    "surface-dim": "#dcd9dd",
+                    "on-error-container": "#782232",
+                    "on-tertiary-fixed-variant": "#4f5a72",
+                    "primary-fixed-dim": "#ced1ff",
+                    "on-primary-fixed": "#0020c3",
+                    "on-background": "#333235",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#7c7a7d",
+                    "on-surface-variant": "#605e61",
+                    "surface-container-highest": "#e5e1e5",
+                    "error-dim": "#4f0116",
+                    "on-primary-fixed-variant": "#3247e0",
+                    "on-primary-container": "#253bd6",
+                    "on-primary": "#f9f6ff",
+                    "surface-container": "#f1edef",
+                    "surface-bright": "#fcf8f9",
+                    "on-tertiary": "#f9f8ff",
+                    "background": "#fcf8f9",
+                    "tertiary-fixed-dim": "#c6d1ef",
+                    "tertiary-container": "#d4dffd",
+                    "primary-dim": "#263cd7",
+                    "on-surface": "#333235",
+                    "tertiary-dim": "#48536b",
+                    "on-secondary": "#fbf8ff",
+                    "secondary-fixed": "#e3e1ec",
+                    "surface-container-low": "#f6f3f4",
+                    "secondary-container": "#e3e1ec",
+                    "tertiary-fixed": "#d4dffd",
+                    "surface-variant": "#e5e1e5",
+                    "surface-container-high": "#ebe7ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "margin": "24px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.25", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fcf8f9;
+        }
+    </style>
+</head>
+<body class="font-body-lg text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-6 h-16 w-full bg-white border-b border-slate-100 font-['Manrope'] text-sm tracking-tight shadow-none">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-slate-900">Morroway</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-md hover:bg-slate-50 transition-colors text-slate-500" title="Switch Theme">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="p-2 rounded-md hover:bg-slate-50 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-md hover:bg-slate-50 transition-colors text-slate-500">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="ml-2 h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User profile" class="h-full w-full object-cover" data-alt="close-up professional portrait of a person with a neutral background, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgqKw767551CLydtTCbp1b7N42-HZkIbkkmVlpiQRVKnZ7mzcrCwx-ZWgKoQluttMYpIVMCzKTc0cFJMKtv3_EaXydjyjVyNv3Pa9XY73E-dnysrKVnpXz3I8_elDXxMdrN1edw2UKBt53y48OFWVPbTe6nUTLKoKrh5alDmkBRp20lvJWnnhXZ5kCHXFsRjch6rKYzUHxUF-Ryf0KzG718ECvCV089UHkb4BAdhOfG1656kcGbWMxgBqlO4lOuDmcYhU9uyvnfEPM"/>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-xl">
+<!-- Hero Section -->
+<div class="mb-xl max-w-2xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-sm">What are we planning today?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Choose a focus area to start your productive journey. Morroway helps you organize every detail with mathematical precision.</p>
+</div>
+<!-- Topic Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
+<!-- Card 1: Travel Planning -->
+<div class="group relative flex flex-col bg-white p-lg rounded-xl border border-outline-variant hover:border-primary transition-all duration-300 cursor-pointer overflow-hidden shadow-sm">
+<div class="mb-md flex h-12 w-12 items-center justify-center rounded-lg bg-primary-container text-primary">
+<span class="material-symbols-outlined" data-icon="flight" style="font-size: 28px;">flight</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Travel Planning</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Coordinate flights, accommodations, and itineraries in one seamless workflow.</p>
+<div class="mt-md flex items-center justify-between">
+<span class="font-label-md text-label-md px-2 py-1 rounded bg-surface-container text-secondary">Not Selected</span>
+<div class="h-5 w-5 rounded-full border-2 border-outline group-hover:border-primary transition-colors"></div>
+</div>
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-[0.02] pointer-events-none"></div>
+</div>
+<!-- Card 2: Salary Management -->
+<div class="group relative flex flex-col bg-white p-lg rounded-xl border-2 border-primary ring-4 ring-primary-container/20 transition-all duration-300 cursor-pointer overflow-hidden shadow-sm">
+<div class="mb-md flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-on-primary">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" style="font-size: 28px;">account_balance_wallet</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Salary Management</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Track earnings, automate savings, and optimize your monthly budget allocations.</p>
+<div class="mt-md flex items-center justify-between">
+<span class="font-label-md text-label-md px-2 py-1 rounded bg-primary-container text-on-primary-container">Selected</span>
+<div class="h-5 w-5 rounded-full border-2 border-primary bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+</div>
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-primary-container" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Card 3: Future Goals -->
+<div class="group relative flex flex-col bg-white p-lg rounded-xl border border-outline-variant hover:border-primary transition-all duration-300 cursor-pointer overflow-hidden shadow-sm">
+<div class="mb-md flex h-12 w-12 items-center justify-center rounded-lg bg-tertiary-container text-tertiary">
+<span class="material-symbols-outlined" data-icon="flag" style="font-size: 28px;">flag</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Future Goals</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Set long-term milestones and break them down into actionable daily habits.</p>
+<div class="mt-md flex items-center justify-between">
+<span class="font-label-md text-label-md px-2 py-1 rounded bg-surface-container text-secondary">Not Selected</span>
+<div class="h-5 w-5 rounded-full border-2 border-outline group-hover:border-primary transition-colors"></div>
+</div>
+<div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-[0.02] pointer-events-none"></div>
+</div>
+</div>
+<!-- Bottom Action Area -->
+<div class="flex flex-col items-center justify-center py-lg bg-surface-container-low rounded-xl border border-surface-container-highest">
+<div class="flex items-center gap-2 mb-md text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="info">info</span>
+<p class="font-body-sm text-body-sm">You can change your focus area at any time from the dashboard.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-xl py-md rounded-full font-headline-md hover:bg-primary-dim transition-all shadow-lg shadow-primary/20 active:scale-[0.98]">
+                Start Planning
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Featured Visualization -->
+<div class="mt-xl grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="relative h-64 rounded-xl overflow-hidden group">
+<img alt="Clean workspace" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="modern minimalist home office with a large monitor, mechanical keyboard, and a single succulent plant, soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC02-8Cp0CX_dIP22fZ4z49t7uvpF-cHeBe_X9cYleIxK3dl-KP-6pVPoR3dYFKXMQxBuP28lJEZYKpSkyqKkBekiOLyZfcPZAbPrQvRZPeqS-ZKMWS2n50nQ8gnBLiz1zzsATuayCEwLC7_voBDcKyzE2DfGXl6_dA4J01ucOqfs11hCqjrssVCKq8PejDLcjbfb0bwXBJjCnN6XbWMV2ihlk6jmHhfa2jhhCeP8UyjQ10uBEBz6rnmRdGFywD73uvD5e_gdyrxtnA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-lg">
+<span class="font-label-md text-label-md text-white/80 uppercase tracking-widest mb-xs">Inspiration</span>
+<h4 class="font-headline-md text-headline-md text-white">The Art of Focus</h4>
+</div>
+</div>
+<div class="relative h-64 rounded-xl overflow-hidden group">
+<img alt="Financial graphs" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="close up of a digital tablet showing clean financial charts and graphs with subtle blue and gray tones, professional business setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ0j409AO82fUUB3YtZnie3zeVJ5tJ5EFpLDSs9UC98HWOkZ_XT8L4nd8BROw0TpxTN388vQSdVBh7cI3aJjV0JOYRUx10LyG91ccQheAzV3XvgXpF8r-mVIMlPfDFqWuoJ2EYZmKjvIrkttDptc6b8na9EAEreStaXMV9tDN88pRtNs26S3GfEFoS0__JOUL4HqFv691lQZzNeVf8cY6x7ccow5jMW3pU70MR8a-MR7yNJWvaYV6JvzTdi9bgpH1EoT_vymv6K3yB"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-lg">
+<span class="font-label-md text-label-md text-white/80 uppercase tracking-widest mb-xs">Metrics</span>
+<h4 class="font-headline-md text-headline-md text-white">Visualizing Growth</h4>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Meta -->
+<footer class="max-w-7xl mx-auto px-6 py-lg border-t border-slate-200 mt-xl flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-4">
+<span class="font-bold text-slate-900">Morroway</span>
+<span class="text-slate-400 font-body-sm text-body-sm">© 2024 Planning Systems Inc.</span>
+</div>
+<nav class="flex gap-lg">
+<a class="font-body-sm text-body-sm text-slate-600 hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-body-sm text-body-sm text-slate-600 hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-body-sm text-body-sm text-slate-600 hover:text-primary transition-colors" href="#">Security</a>
+</nav>
+</footer>
+</body></html>

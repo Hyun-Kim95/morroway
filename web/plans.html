@@ -3,56 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Morroway - Plans</title>
+  <title>Morroway - 내 계획</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body data-page="plans">
-  <div class="wrap">
-    <div class="top">
-      <div class="nav">
-        <a class="btn" href="/index.html">메인</a>
-        <a class="btn" href="/question.html">질문</a>
-        <a class="btn" href="/result.html">결과</a>
-        <a class="btn" href="/plans.html">목록</a>
-        <a class="btn" href="/share.html">공유</a>
-      </div>
-      <div class="row">
-        <span id="auth-state" class="badge"></span>
-        <button id="login-btn" class="btn">로그인</button>
-        <button id="logout-btn" class="btn hidden">로그아웃</button>
-        <button id="theme-toggle" class="btn">라이트/다크 전환</button>
-      </div>
+  <div id="mw-shell-mount"></div>
+  <main class="mw-main">
+    <div class="mw-hero">
+      <h1>내 계획 목록</h1>
+      <p class="muted">필터·검색 후 최신순으로 조회합니다. 페이지당 15개.</p>
     </div>
-    <h1>내 계획 목록</h1>
-    <div class="grid">
-      <input id="search-input" placeholder="검색어" />
-      <select id="topic-select">
+    <div class="mw-filters">
+      <input id="search-input" class="mw-input" type="search" placeholder="검색어" aria-label="검색어" />
+      <select id="topic-select" class="mw-select" aria-label="주제 필터">
         <option value="">주제 전체</option>
         <option value="travel">여행</option>
         <option value="salary">월급 관리</option>
         <option value="future-goal">미래 목표</option>
       </select>
-      <div class="row">
-        <button id="search-btn" class="btn primary">검색</button>
-        <button id="reset-btn" class="btn">초기화</button>
+      <div class="mw-row">
+        <button type="button" id="search-btn" class="mw-btn mw-btn-primary">검색</button>
+        <button type="button" id="reset-btn" class="mw-btn">초기화</button>
       </div>
     </div>
-    <div class="card">
-      <table>
-        <thead>
-          <tr><th>제목</th><th>주제</th><th>수정일</th><th>상태</th></tr>
-        </thead>
-        <tbody id="plans-tbody"></tbody>
-      </table>
-      <p class="muted">페이지당 기본 항목 수: 15</p>
+    <div class="mw-card">
+      <div class="mw-table-wrap">
+        <table class="mw-table">
+          <thead>
+            <tr><th>제목</th><th>주제</th><th>수정일</th><th>상태</th></tr>
+          </thead>
+          <tbody id="plans-tbody"></tbody>
+        </table>
+      </div>
       <p id="plans-status" class="muted"></p>
-      <div class="pager">
-        <button id="pager-prev" class="btn">&lt;</button>
-        <button class="btn primary">1</button>
-        <button id="pager-next" class="btn">&gt;</button>
+      <div class="mw-pager">
+        <button type="button" id="pager-prev" class="mw-btn mw-btn-icon" aria-label="이전 페이지">&lt;</button>
+        <span id="pager-current" class="mw-pager-current">1</span>
+        <button type="button" id="pager-next" class="mw-btn mw-btn-icon" aria-label="다음 페이지">&gt;</button>
       </div>
     </div>
-  </div>
+  </main>
   <script src="/app.js"></script>
 </body>
 </html>

@@ -47,3 +47,7 @@ tags: [morroway, travel, question-flow, v2]
 - 질문셋: `src/question-sets/travel.v2.json`
 - 생성기: `src/planner/travelPlanGenerator.js`
 - FE 렌더러: `web/app.js`
+
+## 6) 후속 (v3)
+
+- 확장 스펙: [`morroway-travel-v3-spec.md`](morroway-travel-v3-spec.md) — 기타 입력, locationHints, budgetGuide, prepTimeline, blockerFocus

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TravelPlanResult",
+  "type": "object",
+  "required": [
+    "summary",
+    "whyThisPlan",
+    "plan7d",
+    "plan30d",
+    "checklist",
+    "budgetSplit",
+    "firstActionToday",
+    "confidence",
+    "followupNeeded",
+    "followups"
+  ],
+  "properties": {
+    "summary": { "type": "string", "minLength": 1 },
+    "whyThisPlan": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 5 },
+    "plan7d": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 5 },
+    "plan30d": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 5 },
+    "checklist": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "done", "sortOrder"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^chk_" },
+          "label": { "type": "string", "minLength": 1 },
+          "done": { "type": "boolean" },
+          "sortOrder": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "budgetSplit": {
+      "type": "object",
+      "required": ["transport", "lodging", "food", "activity"],
+      "properties": {
+        "transport": { "type": "number" },
+        "lodging": { "type": "number" },
+        "food": { "type": "number" },
+        "activity": { "type": "number" }
+      }
+    },
+    "firstActionToday": { "type": "string", "minLength": 1 },
+    "confidence": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "followupNeeded": { "type": "boolean" },
+    "followups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" }
+        }
+      }
+    },
+    "generation": { "type": "object" }
+  },
+  "additionalProperties": false
+}

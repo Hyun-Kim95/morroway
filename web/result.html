@@ -3,49 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Morroway - Result</title>
+  <title>Morroway - 결과</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body data-page="result">
-  <div class="wrap">
-    <div class="top">
-      <div class="nav">
-        <a class="btn" href="/index.html">메인</a>
-        <a class="btn" href="/question.html">질문</a>
-        <a class="btn" href="/result.html">결과</a>
-        <a class="btn" href="/plans.html">목록</a>
-        <a class="btn" href="/share.html">공유</a>
-      </div>
-      <div class="row">
-        <span id="auth-state" class="badge"></span>
-        <button id="login-btn" class="btn">로그인</button>
-        <button id="logout-btn" class="btn hidden">로그아웃</button>
-        <button id="theme-toggle" class="btn">라이트/다크 전환</button>
-      </div>
+  <div id="mw-shell-mount"></div>
+  <main class="mw-main">
+    <div class="mw-hero">
+      <h1 id="result-title">결과 화면</h1>
+      <p id="result-status" class="muted"></p>
+      <p id="generation-badge" class="mw-badge mw-badge-warn hidden">규칙 기반 초안으로 표시 중</p>
     </div>
-
-    <h1 id="result-title">결과 화면</h1>
-    <p id="result-status" class="muted"></p>
-    <div class="card">
+    <div class="mw-card">
       <h3>요약</h3>
       <p id="result-summary"></p>
       <h3>근거</h3>
       <ul id="result-why"></ul>
     </div>
-    <div class="grid">
-      <div class="card"><h3>Goal</h3><p id="result-goal"></p></div>
-      <div class="card"><h3>7일 계획</h3><p id="result-7d"></p></div>
-      <div class="card"><h3>30일 계획</h3><p id="result-30d"></p></div>
+    <div id="result-location-hints" class="mw-card hidden">
+      <h3>추천 권역</h3>
+      <div id="result-location-hints-list" class="mw-hint-grid"></div>
     </div>
-    <div class="card"><h3>예산 배분</h3><p id="result-budget"></p></div>
-    <div class="card"><h3>Checklist</h3><div id="result-checklist"></div></div>
-    <div class="card"><h3>오늘 할 일</h3><p id="result-first-action"></p></div>
-    <div class="row">
-      <button id="load-latest-btn" class="btn primary">최신 결과 불러오기</button>
-      <button id="make-share-btn" class="btn">공유 링크 생성</button>
+    <div id="result-budget-guide" class="mw-card hidden">
+      <h3>예산 가이드</h3>
+      <p id="result-budget-range" class="muted"></p>
+      <ul id="result-budget-items"></ul>
+      <p id="result-budget-disclaimer" class="muted mw-disclaimer"></p>
+    </div>
+    <div id="result-prep-timeline" class="mw-card hidden">
+      <h3>출발 전 준비 타임라인</h3>
+      <ol id="result-prep-list"></ol>
+    </div>
+    <div id="result-blocker-focus" class="mw-card hidden">
+      <h3 id="result-blocker-title"></h3>
+      <ul id="result-blocker-priorities"></ul>
+    </div>
+    <div class="mw-grid-3" id="result-timeline-grid">
+      <div class="mw-card"><h3>목표</h3><p id="result-goal"></p></div>
+      <div class="mw-card" id="result-near-term-card"><h3 id="result-near-term-title">출발 전 할 일</h3><ul id="result-7d" class="mw-plain-list"></ul></div>
+      <div class="mw-card" id="result-long-term-card"><h3 id="result-long-term-title">여행 후 정리</h3><ul id="result-30d" class="mw-plain-list"></ul></div>
+    </div>
+    <div class="mw-card"><h3>예산 배분</h3><p id="result-budget"></p></div>
+    <div class="mw-card mw-checklist"><h3>체크리스트</h3><div id="result-checklist"></div></div>
+    <div class="mw-card"><h3>오늘 할 일</h3><p id="result-first-action"></p></div>
+
+    <div id="result-decisions-card" class="mw-card hidden">
+      <h3>내가 정한 내용 (계획서용)</h3>
+      <p id="decisions-progress" class="muted">필수 0/0</p>
+      <p id="decisions-hint" class="muted mw-decisions-hint hidden"></p>
+      <div class="mw-decisions-meta">
+        <label>계획표 제목 <input type="text" id="decision-trip-title" class="mw-input" maxlength="80" /></label>
+        <p id="decision-companion-summary" class="mw-companion-summary muted"></p>
+        <div id="decision-members-wrap" class="hidden">
+          <label>동행 메모 <input type="text" id="decision-members" class="mw-input" maxlength="120" placeholder="동행 인원·이름 (선택)" /></label>
+        </div>
+        <label>시작일 <input type="date" id="decision-start-date" class="mw-input" /></label>
+        <label>종료일 <input type="date" id="decision-end-date" class="mw-input" /></label>
+        <label>총예상비용(원) <input type="number" id="decision-total-cost" class="mw-input" min="0" step="1000" /></label>
+      </div>
+      <div class="mw-itinerary-editor-wrap">
+        <table class="mw-itinerary-editor" id="itinerary-editor-table">
+          <thead>
+            <tr>
+              <th>구분</th><th>시간</th><th>목적지</th><th>내용</th><th>주소</th><th>예상비용</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="itinerary-editor-body"></tbody>
+        </table>
+      </div>
+      <div class="mw-row" style="margin-top:12px">
+        <button type="button" id="itinerary-add-row" class="mw-btn">일정 행 추가</button>
+        <button type="button" id="build-document-btn" class="mw-btn mw-btn-primary" disabled>여행계획서 만들기</button>
+        <button type="button" id="polish-document-btn" class="mw-btn hidden">문장 다듬기</button>
+      </div>
+    </div>
+
+    <div id="result-decisions-salary" class="mw-card hidden">
+      <h3>내가 정한 내용 (월급 계획서)</h3>
+      <p id="salary-decisions-progress" class="muted">필수 0/0</p>
+      <label>계획서 제목 <input type="text" id="salary-plan-title" class="mw-input" maxlength="80" /></label>
+      <label>월 소득 합계(만원) <input type="number" id="salary-income-total" class="mw-input" min="0" step="1" /></label>
+      <h4>지출 항목</h4>
+      <div class="mw-itinerary-editor-wrap">
+        <table class="mw-itinerary-editor" id="salary-expense-table">
+          <thead><tr><th>구분</th><th>금액(만원)</th><th>세부</th><th></th></tr></thead>
+          <tbody id="salary-expense-body"></tbody>
+        </table>
+      </div>
+      <button type="button" id="salary-expense-add" class="mw-btn">지출 행 추가</button>
+      <h4>재무목표</h4>
+      <div id="salary-goals-editor"></div>
+      <div class="mw-row" style="margin-top:12px">
+        <button type="button" id="build-salary-document-btn" class="mw-btn mw-btn-primary" disabled>월급 계획서 만들기</button>
+      </div>
+    </div>
+
+    <div id="result-decisions-future" class="mw-card hidden">
+      <h3>내가 정한 내용 (미래목표 계획서)</h3>
+      <p id="future-decisions-progress" class="muted">필수 0/0</p>
+      <label>계획서 제목 <input type="text" id="future-plan-title" class="mw-input" maxlength="80" /></label>
+      <div class="mw-matrix-editor-wrap">
+        <table class="mw-matrix-editor" id="future-matrix-table">
+          <thead id="future-matrix-head"></thead>
+          <tbody id="future-matrix-body"></tbody>
+        </table>
+      </div>
+      <div class="mw-row" style="margin-top:12px">
+        <button type="button" id="build-future-document-btn" class="mw-btn mw-btn-primary" disabled>미래목표 계획서 만들기</button>
+      </div>
+    </div>
+
+    <div id="document-preview-card" class="mw-card hidden">
+      <h3 id="document-preview-title">계획서 미리보기</h3>
+      <div class="mw-row" style="margin-bottom:12px">
+        <button type="button" id="download-html-btn" class="mw-btn mw-btn-primary">HTML 다운로드</button>
+        <button type="button" id="print-document-btn" class="mw-btn">인쇄 / PDF 저장</button>
+        <button type="button" id="save-decisions-btn" class="mw-btn">결정 내용 저장</button>
+      </div>
+      <iframe id="document-preview-frame" class="mw-document-frame" title="계획서 미리보기"></iframe>
+    </div>
+
+    <div class="mw-row">
+      <button type="button" id="regenerate-btn" class="mw-btn">다시 생성</button>
+      <button type="button" id="load-latest-btn" class="mw-btn mw-btn-primary">최신 저장 결과 불러오기</button>
+      <button type="button" id="make-share-btn" class="mw-btn">공유 링크 생성</button>
     </div>
     <p id="share-state" class="muted"></p>
-  </div>
+  </main>
   <script src="/app.js"></script>
 </body>
 </html>
